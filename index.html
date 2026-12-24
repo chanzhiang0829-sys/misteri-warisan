@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ms">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misteri Warisan · Sejarah Tingkatan 4</title>
+<meta name="claude:search" content="Kuiz interaktif Sejarah Tingkatan 4 tentang latar belakang negara bangsa sebelum kedatangan Barat. Pemain menjawab 8 kad soalan aneka pilihan dengan dua percubaan, petunjuk dan penerangan, kemudian melihat skor. History quiz game in Malay with a dark theme, a sunset temple scene and optional music.">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--emas:#ffda92;--hijau:#10b981;--merah:#ef4444;--jingga:#f59e0b;--g:clamp(8px,1.65dvh,16px)}
+body{margin:0;background:radial-gradient(ellipse at top,#1e3548,transparent 65%),#0f172a;color:#f8fafc;font:16px system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center}
+main{width:min(94%,536px);display:grid;gap:var(--g)}
+header,.row,button,.tag{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{font-size:13px;color:#cad5e4}
+h1,h2,p{margin:0}
+h1{font: bold clamp(22px,5vw,29px) Georgia,serif;color:var(--emas)}
+#trail{display:flex;align-items:center;justify-content:space-between;position:relative;margin:0 7px;height:16px;background:linear-gradient(90deg,var(--emas) var(--p),#51637b var(--p)) center/100% 3px no-repeat}
+#trail i{width:11px;height:11px;border-radius:50%;background:#51637b;box-shadow:0 0 0 3px #17283b}
+#trail i:first-child{margin-left:-5px}#trail i:last-child{margin-right:-5px}
+#trail .now{background:var(--emas);outline:1px solid var(--emas);outline-offset:3px;transform:rotate(45deg);border-radius:2px}
+#trail .got{background:var(--hijau)}#trail .miss{background:var(--jingga)}
+article{background:#1e293b;border:1px solid #405067;border-radius:23px;overflow:hidden;box-shadow:0 18px 50px #02061766}
+.hero{position:relative;height:clamp(88px,17dvh,164px);background:#183347}
+svg{display:block;width:100%;height:100%}
+.tag{position:absolute;left:4%;top:12%;gap:8px;color:var(--emas);font-size:11px;letter-spacing:1.6px;font-weight:800;background:#102032ed;border:1px solid #f8d18b66;padding:5px 13px 5px 6px;border-radius:30px}
+#icon{display:grid;place-items:center;width:29px;height:29px;border:1px solid;border-radius:50%;background:#ffdc8c15}
+#icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.body,#end{padding:clamp(12px,2.6dvh,24px) clamp(12px,4.6vw,24px);display:grid;gap:var(--g)}
+.row{color:#b8cbdf;font-size:13px;font-weight:600}
+#count{color:var(--emas)}
+h2{font-size:clamp(19px,2.7dvh,24px);line-height:1.28;letter-spacing:-.35px}
+#choices{display:grid;gap:clamp(6px,1.15dvh,11px)}
+button{font:600 18px/1.2 system-ui;color:inherit;min-height:clamp(48px,7.2dvh,64px);background:#334155;border:1px solid #495a70;border-radius:13px;gap:11px;text-align:left;padding:6px 12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{cursor:default;opacity:1}
+button b{display:grid;place-items:center;min-width:31px;height:31px;border-radius:9px;background:#1e293b;color:#dbeafe;font-size:18px}
+button strong{margin-left:auto}
+@media(hover:hover){#choices button:enabled:hover{border-color:var(--emas);background:#41526b}}
+.action{background:var(--emas);color:#192435;justify-content:center;border:0;width:100%}
+.action:hover{background:#ffe8bb}
+.good{--c:var(--hijau);background:#153f39;color:#adffdc}
+.bad{--c:var(--merah);background:#492837;color:#ffd1d1}
+.hint{--c:var(--jingga);background:#413222;color:#ffe1a2}
+.good,.bad,.hint{border-color:var(--c)}
+.good b,.bad b{color:inherit;background:#0003}
+#msg{padding:10px 12px;border-radius:10px;border-left:4px solid var(--c);font-size:15px;line-height:1.34}
+#msg:empty{display:none}
+footer{text-align:center;color:#b2c1d5;font-size:12px}
+#end{text-align:center;justify-items:center;padding-block:clamp(18px,5vh,42px)}
+#score{display:grid;place-content:center;width:clamp(100px,20dvh,160px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#1e293b 89%,transparent 90%),conic-gradient(var(--emas) var(--s),#435168 0);font:bold 36px Georgia;color:var(--emas)}
+#end p{max-width:38ch;line-height:1.5}
+small{color:#c7d5e8}
+@keyframes enter{from{opacity:.35;transform:translateY(5px)}}
+@media(prefers-reduced-motion:no-preference){.enter,#msg:not(:empty),#end{animation:enter .23s ease-out}}
+@media(max-height:730px){:root{--g:8px}.hero{height:11dvh}.body{padding:10px 13px}#msg{font-size:14px;padding:6px 9px}button{min-height:48px;padding:4px 8px;gap:8px}footer{display:none}#choices{gap:6px}}
+@media(max-height:625px){:root{--g:6px}.hero{height:43px}.tag{top:3px;padding:2px 10px 2px 4px}h2{font-size:18px}.body{padding:7px 10px}h1{font-size:20px}#msg{line-height:1.2}button{padding:3px 7px}}
+@media(max-height:540px){.hero>svg,header,footer{display:none}.hero{height:36px}.tag{top:0}.body{padding-top:0}}
+@media(orientation:landscape) and (max-height:540px){main{width:min(97%,900px)}.body{grid-template-columns:1fr 1.12fr;gap:6px 14px;align-items:center;padding:8px 12px}.hero{display:none}#choices{grid-column:2;grid-row:1/4}#msg{grid-column:1}#next{grid-column:2}#end{grid-template-columns:1fr 2fr}#score{grid-row:1/5}}
+@media(min-height:731px) and (max-height:940px){:root{--g:10px}.body{padding-block:14px}.hero{height:13dvh}button{min-height:54px}h2{font-size:21px}}
+@media(max-width:400px) and (min-height:731px) and (max-height:810px){.hero{height:10dvh}.body{padding:10px}h2{font-size:19px}button{min-height:48px}#msg{font-size:14px}}
+@media(max-height:510px) and (orientation:portrait){.hero{display:none}:root{--g:4px}#msg{font-size:13px;padding:4px}}
+#question:focus,#title:focus{outline:none}
+#music{background:#142539;border:1px solid #637387;border-radius:24px;min-height:48px;color:#ffda92;padding:0 12px;white-space:nowrap}
+#music[aria-pressed=true]{background:#ffda92;color:#182435}
+@media(max-width:482px){header span{display:none}}
+@media(max-height:730px){header{display:flex;height:48px}.hero{height:8dvh}}
+@media(max-height:625px){.hero{height:38px}}
+@media(max-height:540px){header{height:0;display:block;position:relative}header span,h1{display:none}#music{position:absolute;right:0;top:0;z-index:3;padding:0 6px}#trail{height:48px;margin-right:110px}}
+@media(max-height:510px) and (orientation:portrait){#msg{font-size:13px}#question{font-size:17px}.body{padding:4px 8px}}
+@media(orientation:landscape) and (max-height:370px){.body{grid-template-rows:auto auto 1fr auto;padding:4px 8px;gap:4px 10px}#msg{grid-row:3/5;font-size:13px}#next{grid-row:4}#question{font-size:17px}#choices{gap:4px}#choices button{padding:2px 6px}.row{font-size:12px}}
+</style>
+<main>
+<header><h1>Misteri Warisan</h1><span>Sejarah · Tingkatan 4</span><button id="music" aria-label="Muzik latar dan kesan bunyi" title="Hidupkan muzik" aria-pressed="false">♫ Muzik</button></header>
+<div id="trail" role="progressbar" aria-label="Kemajuan misi" aria-valuemin="0" aria-valuemax="8"></div>
+<article id="card">
+<div class="hero">
+<svg viewBox="0 0 540 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#204660"/><stop offset=".68" stop-color="#e6ad76"/><stop offset="1" stop-color="#ffdf9c"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#508d91"/><stop offset="1" stop-color="#142e43"/></linearGradient>
+<g id="tower" fill="#142e3c"><path d="M-26 0v-9h5v-6h4v-26l-6-3 12-7-5-3 9-6-4-2 8-8 3-17 3 17 8 8-4 2 9 6-5 3 12 7-6 3v26h4v6h5v9Z"/><path fill="#e6af69" d="M-10-36h3v16h-3zm8 0h4v16h-4zm9 0h3v16H7z"/></g>
+</defs>
+<rect width="540" height="160" fill="url(#sky)"/>
+<circle cx="344" cy="70" r="41" fill="#ffdf97"/><circle cx="344" cy="70" r="48" fill="none" stroke="#ffdf97" opacity=".55"/>
+<path fill="#456574" d="M0 67l67 19 70-25 58 21 56-31 72 45 65-28 54 14 98-45v94H0"/>
+<path fill="#265064" d="M0 46l80 39 37-10 98 28 60-21 76 24 88-25 101-30v74H0"/>
+<path fill="url(#sea)" d="M0 106h540v54H0z"/>
+<path fill="#ffd184" opacity=".74" d="M285 107h114l-79 5 56 2-66 3 44 4-45 4 76 2-86 5 40-6-57-3 58-8-44-2 54-3z"/>
+<g stroke="#172f41" fill="none" stroke-width="2"><path d="M239 36q7-2 11 5 4-7 11-7m9-10q5-1 8 4 3-5 8-5m-4 24q4-1 7 3 2-4 7-4"/></g>
+<use href="#tower" transform="translate(443 107) scale(1.12)"/><use href="#tower" transform="translate(403 109) scale(.68)"/><use href="#tower" transform="translate(482 109) scale(.8)"/>
+<path fill="#112938" d="M540 75l-27 9-14 17-91-3-31 9-30 4 53 6 140 4zM0 79l39 4 21 12 56 5 36 10-100 7-52 13z"/>
+<g fill="#142433"><path d="M140 118q48 9 96-4l-15 14h-63zM184 65h3v56h-3z"/><path fill="#ffda91" d="M181 70q-30 35-33 43l33 4zM191 79q7 23 1 37l31-5z"/></g>
+<path d="M0 121l51 7 51 18 109 14H0zm540 3-87 10-39 13-131 13h257z" fill="#0e2232"/>
+<path d="M100 132h120m-30 6h68m113-3h60m-210 11h81" stroke="#9ab7b4" opacity=".6"/>
+</svg>
+<div class="tag"><span id="icon" aria-hidden="true"></span><span id="place"></span></div>
+</div>
+<div class="body">
+<div class="row"><span id="count"></span><span id="tries"></span></div>
+<h2 id="question" tabindex="-1"></h2>
+<div id="choices"></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<button class="action" id="next" hidden>Seterusnya</button>
+</div>
+</article>
+<article id="end" hidden>
+<div id="score"></div><h2 tabindex="-1" id="title"></h2><p id="result"></p><small>Rujukan · Buku Teks Sejarah Tingkatan 4 KSSM, hlm. 4–5</small>
+<button class="action" id="reset">Cuba lagi</button>
+</article>
+<footer>1.1 · Latar Belakang Negara Bangsa Sebelum Kedatangan Barat</footer>
+</main>
+<script>
+const deck=[
+['Jejak masa','M5 3h14M5 21h14M7 3v5l10 8v5M17 3v5L7 16v5','Bilakah asas negara bangsa di Alam Melayu mula terbentuk?',['Selepas merdeka','Sebelum kedatangan Barat','Semasa penjajahan Barat'],1,'Fikirkan zaman kerajaan awal seperti Funan dan Champa.','Kerajaan awal seperti Funan sudah mempunyai raja dan wilayah pengaruh sebelum kedatangan Barat.'],
+['Balai istana','M3 6l5 5 4-8 4 8 5-5-2 11H5zM5 20h14','Siapakah tonggak utama kerajaan Alam Melayu yang dibantu oleh para pembesar?',['Raja','Pedagang','Panglima'],0,'Cari tokoh yang menerima taat setia rakyat.','Raja mengetuai pemerintahan, manakala pembesar membantu baginda mentadbir kerajaan.'],
+['Champa','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z','Raja Champa dianggap suci. Dengan dewa manakah baginda dikaitkan?',['Dewa Brahma','Dewa Vishnu','Dewa Siva'],2,'Ingat nama dewa yang dikaitkan dengan kemusnahan dalam kepercayaan Hindu.','Kaitan dengan Dewa Siva mengukuhkan kedudukan raja Champa sebagai pemerintah yang suci.'],
+['Balai hukum','M12 3v17M6 21h12M3 6h18M6 6l-4 9h8zM18 6l-4 9h8z','Apakah yang menjadi panduan pentadbiran di seluruh wilayah pengaruh sesebuah kerajaan?',['Adat keluarga','Undang-undang','Laluan perdagangan'],1,'Cari peraturan yang terpakai kepada seluruh kerajaan.','Undang-undang memandu pentadbiran dan membantu menjamin kesejahteraan kerajaan.'],
+['Jejak sempadan','M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17','Penduduk sebuah lembah mengakui pemerintahan seorang raja. Apakah istilah bagi kawasan itu?',['Wilayah pengaruh','Pusat perdagangan','Kawasan taklukan asing'],0,'Perhatikan hubungan antara penduduk dengan raja yang mereka terima.','Wilayah pengaruh ialah kawasan yang penduduknya menerima dan mengakui pemerintahan seseorang raja.'],
+['Peta purba','M12 2v3M12 19v3M2 12h3M19 12h3M9 9l9-3-3 9-9 3zM12 12h.1','Sebuah peta menandai Sungai Mekong, Teluk Cam Ranh dan Segenting Kra. Kerajaan manakah yang dimaksudkan?',['Majapahit','Srivijaya','Funan'],2,'Pusat kerajaan ini terletak di kawasan hilir Sungai Mekong.','Wilayah pengaruh Funan merangkumi ketiga-tiga kawasan itu serta selatan Myanmar.'],
+['Srivijaya','M3 12h18q-2 9-9 9t-9-9M8 3q-4 4 0 6M15 3q-4 4 0 6','Rakyat Srivijaya meminum air sumpah dalam upacara persetiaan. Apakah tujuan tindakan itu?',['Melantik pembesar','Menyatakan kesetiaan','Menetapkan sempadan'],1,'Fikirkan janji rakyat kepada pemerintah.','Rakyat berikrar untuk taat kepada raja dan tidak menderhaka.'],
+['Telaga Batu','M4 21V9a8 7 0 0 1 16 0v12zM8 10h8M8 14h8M8 18h5','Inskripsi Telaga Batu digunakan dalam upacara persetiaan. Apakah kesimpulan yang disokong oleh bukti ini?',['Rakyat berjanji taat kepada raja','Rakyat bebas memilih raja','Raja menentukan harga dagangan'],0,'Tentukan hubungan yang disahkan melalui sumpah itu.','Upacara persetiaan menunjukkan ikatan antara raja dengan rakyat, dua ciri negara bangsa Alam Melayu.']
+];
+const el=id=>document.getElementById(id);
+let n,marks,attempt,locked;
+const music=el('music');
+let ctx,bus,on=false,loopTimer,beat=0,when=0;
+const tune=[
+  62,0,69,72,74,0,0,69, 67,0,65,0,62,0,0,0,
+  65,0,67,69,72,0,69,0, 67,0,62,0,57,0,0,0,
+  62,65,67,0,69,0,74,0, 77,0,74,72,69,0,0,0,
+  72,0,69,0,67,65,0,57, 62,0,0,0,0,0,0,0
+];
+function bell(note,t,length,vol){
+ const hz=440*2**((note-69)/12);
+ for(const [ratio,amp,decay] of [[1,1,1],[2.01,.22,.54],[3.94,.11,.25],[5.46,.04,.13]]){
+  const o=ctx.createOscillator(),g=ctx.createGain(),end=t+length*decay;
+  o.frequency.value=hz*ratio;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol*amp,t+.012);
+  g.gain.exponentialRampToValueAtTime(.00001,end);
+  o.connect(g).connect(bus);o.start(t);o.stop(end+.01);
+ }
+}
+function playBar(){
+ if(!on)return;
+ if(when<ctx.currentTime)when=ctx.currentTime+.03;
+ while(when<ctx.currentTime+.24){
+  if(beat%8===0)bell([38,43,41,45,38,41,43,38][beat/8],when,3.5,.095);
+  if(beat%8===4)bell(50,when,1.7,.037);
+  if(tune[beat])bell(tune[beat],when,1.85,.072);
+  when+=.385;beat=(beat+1)%tune.length;
+ }
+}
+function chime(notes){
+ if(on)notes.forEach((note,i)=>bell(note,ctx.currentTime+.02+i*.145,1.18,.105));
+}
+function silence(){
+ on=false;clearInterval(loopTimer);
+ if(bus){bus.gain.setTargetAtTime(0,ctx.currentTime,.014);const old=bus;setTimeout(()=>old.disconnect(),120)}
+ music.setAttribute('aria-pressed','false');music.textContent='♫ Muzik';
+ music.title='Hidupkan muzik';
+}
+music.onclick=async()=>{
+ if(on){silence();return}
+ try{
+ ctx??=new (window.AudioContext||window.webkitAudioContext)();
+ await ctx.resume();
+ if(document.hidden||on)return;
+ bus=ctx.createGain();bus.gain.value=.65;bus.connect(ctx.destination);
+ on=true;when=ctx.currentTime+.03;playBar();loopTimer=setInterval(playBar,90);
+ music.setAttribute('aria-pressed','true');music.textContent='Ⅱ Muzik';music.title='Hentikan muzik';
+ }catch{silence();music.textContent='Tiada audio'}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)silence()});
+
+function progress(){
+ const t=el('trail'),v=Math.min(n+1,8);
+ t.style.setProperty('--p',100*(v-1)/7+'%');t.setAttribute('aria-valuenow',v);
+ t.innerHTML=deck.map((_,i)=>'<i class="'+(i===n?'now':i<n?(marks[i]?'got':'miss'):'')+'"></i>').join('');
+}
+function show(){
+ attempt=0;locked=false;progress();
+ const [place,path,q,options]=deck[n];
+ el('place').textContent=place.toUpperCase();
+ el('icon').innerHTML='<svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>';
+ el('count').textContent='Kad '+(n+1)+' daripada 8';
+ el('tries').textContent='Percubaan 1 daripada 2';
+ el('question').textContent=q;
+ el('msg').textContent='';el('next').hidden=true;
+ el('choices').replaceChildren(...options.map((word,i)=>{
+ const b=document.createElement('button');b.innerHTML='<b>'+'ABC'[i]+'</b><span>'+word+'</span><strong></strong>';b.onclick=()=>answer(i);return b;
+ }));
+ const c=el('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
+ el('question').focus({preventScroll:true});
+}
+function answer(i){
+ const buttons=[...el('choices').children],msg=el('msg'),[, , ,opts,key,hint,why]=deck[n];
+ if(locked||buttons[i].disabled)return;
+ attempt++;
+ function mark(j,ok){let b=buttons[j];b.disabled=true;b.className=ok?'good':'bad';b.lastChild.textContent=ok?'✓':'✕'}
+ if(i!==key){
+ mark(i,false);
+ if(attempt===1){
+ el('tries').textContent='Percubaan 2 daripada 2';msg.className='hint';msg.innerHTML='<b>Petunjuk · </b>'+hint;
+ buttons.find(b=>!b.disabled).focus({preventScroll:true});return;
+ }}
+ if(i===key)chime([74,81]);locked=true;marks.push(i===key);mark(key,true);buttons.forEach(b=>b.disabled=true);
+ el('tries').textContent='Kad selesai';
+ msg.className=i===key?'good':'bad';msg.innerHTML='<b>'+(i===key?'Tepat!':'Jawapan betul ialah '+ 'ABC'[key]+'.')+'</b> '+why;
+ el('next').textContent=n===7?'Lihat keputusan →':'Seterusnya →';el('next').hidden=false;el('next').focus({preventScroll:true});
+}
+el('next').onclick=()=>{
+ if(!locked)return;
+ if(++n<8)return show();
+ locked=false;progress();el('card').hidden=true;el('end').hidden=false;
+ chime([62,65,69,72,74]);const s=marks.filter(Boolean).length;
+ el('score').textContent=s+' / 8';el('score').style.setProperty('--s',s*12.5+'%');
+ el('title').textContent=s===8?'Tahniah, Ahli Sejarah!':s>=6?'Syabas, Penyelidik Warisan!':'Teruskan penerokaan!';
+ el('result').textContent=s===8?'Semua bukti berjaya ditafsirkan. Bolehkah anda jelaskan hubungan antara raja dengan rakyat Srivijaya?':(s>=6?'Anda mencapai sasaran 6 daripada 8. ':'Cuba capai sekurang-kurangnya 6 daripada 8. ')+'Semak semula kad ke-'+(marks.indexOf(false)+1)+' dan cuba lagi.';
+ el('title').focus({preventScroll:true});
+};
+function start(){n=0;marks=[];el('end').hidden=true;el('card').hidden=false;show()}
+el('reset').onclick=start;start();
+</script>
+</html>
